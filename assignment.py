@@ -16,28 +16,27 @@ class Question:
 
 # Exercise 1
 def ReadPlayers(FileName):
-    def ReadPlayers(FileName):
-        Players = []
+    Players = []
 
-        try:
-            File = open(FileName, "r")
+    try:
+        File = open(FileName, "r")
+
+        Name = File.readline().strip()
+
+        while Name != "":
+            Score = int(File.readline().strip())
+
+            Players.append([Name, Score])
 
             Name = File.readline().strip()
 
-            while Name != "":
-                Score = int(File.readline().strip())
+        File.close()
 
-                Players.append([Name, Score])
+        return Players
 
-                Name = File.readline().strip()
-
-            File.close()
-
-            return Players
-
-        except FileNotFoundError:
-            print("File not found")
-            return []
+    except FileNotFoundError:
+        print("File not found")
+        return []
 
 
 # Exercise 2
