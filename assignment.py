@@ -18,18 +18,18 @@ class Question:
 def ReadPlayers(FileName):
     Players = []
     try:
-        File = open(FileName, "r")
+        file = open(FileName, "r")
 
-        Name = File.readline().strip()
+        Name = file.readline().strip()
 
         while Name != "":
-            Score = int(File.readline().strip())
+            Score = int(file.readline().strip())
 
             Players.append([Name, Score])
 
-            Name = File.readline().strip()
+            Name = file.readline().strip()
 
-        File.close()
+        file.close()
 
         return Players
 
@@ -43,20 +43,20 @@ def ReadQuestions(FileName):
     Questions = []
 
     try:
-        File = open(FileName, "r")
+        file = open(FileName, "r")
 
-        Text = File.readline().strip()
+        Text = file.readline().strip()
 
         while Text != "":
-            Answer = File.readline().strip()
-            Points = int(File.readline().strip())
+            Answer = file.readline().strip()
+            Points = int(file.readline().strip())
 
             NewQuestion = Question(Text, Answer, Points)
             Questions.append(NewQuestion)
 
-            Text = File.readline().strip()
+            Text = file.readline().strip()
 
-        File.close()
+        file.close()
 
         return Questions
 
@@ -64,16 +64,17 @@ def ReadQuestions(FileName):
         print("File not found")
         return []
 
+
 # Exercise 3
 def WritePlayers(FileName, Players):
     try:
-        File = open(FileName, "w")
+        file = open(FileName, "w")
 
         for i in Players:
-            File.write(i[0] + "\n")
-            File.write(str(i[1]) + "\n")
+            file.write(i[0] + "\n")
+            file.write(str(i[1]) + "\n")
 
-        File.close()
+        file.close()
         return True
 
     except:
@@ -83,5 +84,33 @@ def WritePlayers(FileName, Players):
 
 # Exercise 4
 def ReadEmployees(FileName):
-    # Write your code here
-    pass
+    Employees = []
+
+    try:
+        file = open(FileName, "r")
+
+        ID = file.readline().strip()
+
+        while ID != "":
+            Pay = float(file.readline().strip())
+
+            Temp = file.readline().strip()
+
+            try:
+                Bonus = float(Temp)
+                Title = file.readline().strip()
+
+            except:
+                Bonus = 0
+                Title = Temp
+
+            Employees.append([ID, Pay, Title, Bonus])
+
+            ID = file.readline().strip()
+
+        file.close()
+        return Employees
+
+    except FileNotFoundError:
+        print("File not found")
+        return []
