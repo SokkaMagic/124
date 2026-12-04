@@ -17,7 +17,6 @@ class Question:
 # Exercise 1
 def ReadPlayers(FileName):
     Players = []
-
     try:
         File = open(FileName, "r")
 
@@ -41,9 +40,29 @@ def ReadPlayers(FileName):
 
 # Exercise 2
 def ReadQuestions(FileName):
-    # Write your code here
-    pass
+    Questions = []
 
+    try:
+        File = open(FileName, "r")
+
+        Text = File.readline().strip()
+
+        while Text != "":
+            Answer = File.readline().strip()
+            Points = int(File.readline().strip())
+
+            NewQuestion = Question(Text, Answer, Points)
+            Questions.append(NewQuestion)
+
+            Text = File.readline().strip()
+
+        File.close()
+
+        return Questions
+
+    except FileNotFoundError:
+        print("File not found")
+        return []
 
 # Exercise 3
 def WritePlayers(FileName, Players):
