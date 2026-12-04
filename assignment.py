@@ -1,8 +1,3 @@
-# You can remove 'pass' if you written code in the function
-# Every exercise must use exception handling: try / except:
-
-
-# Given class for Exercise 2 - do not change it
 class Question:
     def __init__(self, Text, Answer, Points):
         self.__Text = Text
@@ -21,8 +16,28 @@ class Question:
 
 # Exercise 1
 def ReadPlayers(FileName):
-    # Write your code here
-    pass
+    def ReadPlayers(FileName):
+        Players = []
+
+        try:
+            File = open(FileName, "r")
+
+            Name = File.readline().strip()
+
+            while Name != "":
+                Score = int(File.readline().strip())
+
+                Players.append([Name, Score])
+
+                Name = File.readline().strip()
+
+            File.close()
+
+            return Players
+
+        except FileNotFoundError:
+            print("File not found")
+            return []
 
 
 # Exercise 2
