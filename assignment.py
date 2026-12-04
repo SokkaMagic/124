@@ -66,8 +66,19 @@ def ReadQuestions(FileName):
 
 # Exercise 3
 def WritePlayers(FileName, Players):
-    # Write your code here
-    pass
+    try:
+        File = open(FileName, "w")
+
+        for i in Players:
+            File.write(i[0] + "\n")
+            File.write(str(i[1]) + "\n")
+
+        File.close()
+        return True
+
+    except:
+        print("Cannot save")
+        return False
 
 
 # Exercise 4
